@@ -1,15 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile | Rainfall Analyzer</title>
+  <style>
+    :root {
+      --night: #050a12;
+      --deep: #081525;
+      --navy: #0d2340;
+      --blue: #153d68;
+      --electric: #4b9cff;
+      --cyan: #6bd9e8;
+      --text: #edf5ff;
+      --muted: #9aadc4;
+      --panel: rgba(13, 29, 49, .82);
+      --line: rgba(130, 177, 220, .17);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      font-family: "Segoe UI", Arial, sans-serif; color: var(--text);
+      background:
+        radial-gradient(ellipse at 15% 12%, rgba(25, 91, 153, .25), transparent 34rem),
+        radial-gradient(ellipse at 88% 38%, rgba(31, 111, 148, .15), transparent 31rem),
+        linear-gradient(145deg, #050a12 0%, #09182a 52%, #050b14 100%);
+      line-height: 1.65;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .22;
+      background-image: radial-gradient(rgba(170, 211, 255, .65) .7px, transparent .7px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    body::after {
+      content: ""; position: fixed; width: 520px; height: 520px; border-radius: 50%;
+      right: -240px; top: 22%; pointer-events: none; z-index: -1;
+      background: rgba(20, 101, 177, .12); filter: blur(100px);
+    }
+    header {
+      position: relative; isolation: isolate; overflow: hidden;
+      padding: 66px 22px 78px; text-align: center;
+      background: linear-gradient(115deg, rgba(5, 12, 23, .97), rgba(13, 42, 73, .92), rgba(5, 13, 24, .97));
+      border-bottom: 1px solid rgba(105, 178, 231, .22);
+    }
+    header::before, header::after {
+      content: ""; position: absolute; border: 1px solid rgba(105, 178, 231, .16);
+      border-radius: 50%; z-index: -1;
+    }
+    header::before { width: 430px; height: 430px; left: -180px; top: -290px; box-shadow: 0 0 90px rgba(41, 133, 217, .13); }
+    header::after { width: 300px; height: 300px; right: -100px; bottom: -230px; }
+    header .eyebrow { color: #82c9e8; letter-spacing: 4px; text-transform: uppercase; font-size: .76rem; font-weight: 700; }
+    header h1 { margin: 12px 0 8px; font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.12; letter-spacing: 1px; text-shadow: 0 0 35px rgba(72, 157, 255, .2); }
+    header p { margin: 0; color: #b8cce2; letter-spacing: .5px; }
+    nav {
+      position: sticky; top: 0; z-index: 10; display: flex; justify-content: center;
+      flex-wrap: wrap; gap: 10px; padding: 13px 18px;
+      background: rgba(5, 12, 22, .88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(130, 177, 220, .15);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, .25);
+    }
+    nav a {
+      color: #c8d8eb; text-decoration: none; font-weight: 650; font-size: .92rem;
+      padding: 8px 16px; border: 1px solid transparent; border-radius: 999px; transition: .22s ease;
+    }
+    nav a:hover { color: white; border-color: rgba(92, 174, 244, .35); background: rgba(39, 112, 181, .18); box-shadow: 0 0 20px rgba(39, 112, 181, .12); }
+    main { width: min(1080px, calc(100% - 40px)); margin: 42px auto 76px; }
+    section {
+      position: relative; background: linear-gradient(145deg, rgba(15, 33, 55, .92), rgba(8, 20, 35, .94));
+      border: 1px solid var(--line); border-radius: 24px;
+      padding: clamp(24px, 4vw, 42px); margin: 26px 0;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .25), inset 0 1px 0 rgba(255,255,255,.025);
+      backdrop-filter: blur(12px);
+    }
+    section::before {
+      content: ""; position: absolute; top: 0; left: 34px; width: 92px; height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent); opacity: .8;
+    }
+    .section-label { color: #72c9df; font-size: .73rem; font-weight: 800; letter-spacing: 2.6px; text-transform: uppercase; }
+    h2 { color: #f0f6ff; margin: 5px 0 22px; font-size: 1.7rem; letter-spacing: .2px; }
+    .profile { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 34px; align-items: center; }
+    .avatar-wrap { display: grid; place-items: center; }
+    .avatar-placeholder {
+      position: relative; width: 164px; height: 164px; border-radius: 50%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px; text-align: center;
+      color: #8fb5d7; font-size: .68rem; font-weight: 750; letter-spacing: 1.8px;
+      background: radial-gradient(circle at 50% 40%, rgba(40, 104, 161, .25), rgba(7, 19, 33, .9) 68%);
+      border: 2px dashed rgba(112, 183, 235, .55);
+      box-shadow: 0 0 0 9px rgba(53, 124, 184, .07), 0 0 42px rgba(41, 130, 208, .18);
+      overflow: hidden;
+    }
+    .avatar-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; z-index: 2; }
+    .avatar-plus { font-size: 2.1rem; line-height: 1; font-weight: 300; color: #a8d9f5; }
+    .profile h3 { margin: 0 0 18px; color: #fff; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+    .profile-intro { color: var(--muted); margin: -9px 0 20px; }
+    .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .detail {
+      min-width: 0; background: rgba(38, 72, 106, .28); border: 1px solid rgba(125, 174, 216, .13);
+      border-radius: 14px; padding: 13px 16px; transition: .2s ease;
+    }
+    .detail:hover { border-color: rgba(105, 194, 232, .38); transform: translateY(-2px); }
+    .detail small { display: block; color: #91a9c2; font-size: .75rem; margin-bottom: 3px; }
+    .detail strong { color: #edf6ff; font-size: .96rem; overflow-wrap: anywhere; }
+    .problem {
+      border: 1px solid rgba(91, 181, 211, .22); border-left: 3px solid #54c4d7;
+      background: linear-gradient(110deg, rgba(25, 76, 103, .34), rgba(11, 31, 49, .55));
+      border-radius: 0 16px 16px 0; padding: 20px 22px; color: #e2f1fb;
+    }
+    .problem p { margin: 0; }
+    .code-wrap { background: #03080e; border: 1px solid rgba(112, 172, 220, .2); border-radius: 17px; overflow: hidden; box-shadow: 0 15px 38px rgba(0,0,0,.22); }
+    .code-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 17px; background: #10243a; color: #c5d9ec; font-size: .86rem; border-bottom: 1px solid rgba(112,172,220,.16); }
+    button { border: 1px solid rgba(104, 195, 220, .3); border-radius: 999px; padding: 8px 15px; cursor: pointer; background: #173e5b; color: #e8f8ff; font-weight: 700; transition: .2s; }
+    button:hover { background: #20577a; box-shadow: 0 0 18px rgba(74, 170, 221, .18); }
+    pre { margin: 0; padding: 22px; overflow-x: auto; color: #d9eafa; font: 13px/1.7 Consolas, "Courier New", monospace; }
+    .output-image { display: block; width: 100%; border-radius: 13px; border: 1px solid rgba(112,172,220,.2); }
+    .note { color: #9eb2c8; font-size: .92rem; }
+    footer { text-align: center; color: #7189a3; padding: 20px 16px 42px; font-size: .85rem; letter-spacing: .5px; }
+    @media (max-width: 760px) {
+      main { width: min(100% - 26px, 650px); margin-top: 24px; }
+      .profile { grid-template-columns: 1fr; text-align: center; gap: 24px; }
+      .details { grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: left; }
+      nav { gap: 3px; }
+      nav a { padding: 7px 10px; font-size: .84rem; }
+    }
+    @media (max-width: 420px) {
+      .details { grid-template-columns: 1fr; }
+      section { border-radius: 19px; }
+    }
+  </style>
 </head>
 <body>
-    <img src="images/bugas.jpg" alt="Bugas Image" width="200-">
-    <h1>LG Vicller A. Bugas</h1>
-    <h2>18</h2>
-    <h3>April 13, 2008</h3>
-    <h3>P-6 Mobod, Oroquieta City</h3>
+  <header>
+    <div class="eyebrow">IT 112 · Computer Programming 1</div>
+    <h1>Student Profile</h1>
+    <p>Individual Profile Website · C Programming Project</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <a href="#profile">Profile</a>
+    <a href="#problem">Assigned Problem</a>
+    <a href="#source-code">C Source Code</a>
+    <a href="#output">Program Output</a>
+  </nav>
+
+  <main>
+    <section id="profile">
+      <div class="section-label">01 · About Me</div>
+      <h2>Student Profile</h2>
+      <div class="profile">
+        <div class="avatar-wrap">
+          <!-- Put your photo in this folder and name it profile.jpg. -->
+          <div class="avatar-placeholder">
+            <img src="images/bugas.jpg" alt="My profile photo"
+                 onload="this.nextElementSibling.style.display='none'"
+                 onerror="this.style.display='none'">
+            <span class="avatar-plus">+</span>
+            <span>ADD YOUR PHOTO</span>
+          </div>
+        </div>
+        <div>
+          <h3>LG Vicller A. Bugas</h3>
+          <p class="profile-intro">Information Technology Student · First Year</p>
+          <div class="details">
+            <div class="detail"><small>Age</small><strong>18</strong></div>
+            <div class="detail"><small>Section</small><strong>BSIT-1A</strong></div>
+            <div class="detail"><small>Student ID</small><strong>2026306680</strong></div>
+            <div class="detail"><small>Course</small><strong>BS in Information Technology</strong></div>
+            <div class="detail"><small>Subject</small><strong>IT 112 – Computer Programming 1</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <div class="section-label">02 · Programming Task</div>
+      <h2>Assigned Situation Problem</h2>
+      <div class="problem">
+        <p>A weather station records the rainfall measurements for 10 days. Create a program that analyzes the measurements and counts how many days recorded 10 mm or above.</p>
+      </div>
+      <p class="note">The program also displays the 10 measurements, total rainfall, average rainfall, highest measurement, and lowest measurement, following the class submission requirements.</p>
+    </section>
+
+    <section id="source-code">
+      <div class="section-label">03 · Programming Solution</div>
+      <h2>C Source Code</h2>
+      <p>The complete C program is shown below. It uses a one-dimensional array, loops, and if-else statements.</p>
+      <div class="code-wrap">
+        <div class="code-top">
+          <button type="button" onclick="copyCode()">Copy code</button>
+        </div>
+        <pre><code id="c-code">#include &lt;stdio.h&gt;
+
+int main() {
+    float rainfall[10];
+    float total = 0, average, highest, lowest;
+    int count = 0;
+    int i;
+
+    printf("========================================\n");
+    printf("       10-DAY RAINFALL ANALYZER\n");
+    printf("========================================\n");
+
+    // Input rainfall measurements for 10 days
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter rainfall for Day %d (mm): ", i + 1);
+        scanf("%f", &amp;rainfall[i]);
+
+        total += rainfall[i];
+
+        if (i == 0) {
+            highest = rainfall[i];
+            lowest = rainfall[i];
+        } else {
+            if (rainfall[i] &gt; highest) {
+                highest = rainfall[i];
+            }
+
+            if (rainfall[i] &lt; lowest) {
+                lowest = rainfall[i];
+            }
+        }
+
+        // Count days with rainfall of 10 mm or above
+        if (rainfall[i] &gt;= 10) {
+            count++;
+        } else {
+            count += 0;
+        }
+    }
+
+    average = total / 10;
+
+    printf("\n========================================\n");
+    printf("           RAINFALL SUMMARY\n");
+    printf("========================================\n");
+
+    printf("\nDaily Rainfall Measurements:\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Day %d: %.2f mm\n", i + 1, rainfall[i]);
+    }
+
+    printf("\nTotal Rainfall   : %.2f mm\n", total);
+    printf("Average Rainfall : %.2f mm\n", average);
+    printf("Highest Rainfall : %.2f mm\n", highest);
+    printf("Lowest Rainfall  : %.2f mm\n", lowest);
+    printf("Days with 10 mm or above: %d day(s)\n", count);
+
+    printf("\n========================================\n");
+
+    return 0;
+}</code></pre>
+      </div>
+    </section>
+
+    <section id="output">
+      <div class="section-label">04 · Execution Result</div>
+      <h2>Program Output</h2>
+      <p class="note">This screenshot shows an actual run of the C program using the sample rainfall values: 5, 12, 8, 15, 10, 0, 22, 9, 10, and 4 mm.</p>
+      <img class="output-image" src="output-screenshot.png" alt="Screenshot of the C program output">
+    </section>
+  </main>
+
+  <footer>IT 112 · Individual Profile Website</footer>
+
+  <script>
+    function copyCode() {
+      const code = document.getElementById('c-code').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        const button = document.querySelector('.code-top button');
+        button.textContent = 'Copied!';
+        setTimeout(() => button.textContent = 'Copy code', 1500);
+      }).catch(() => alert('Copy was not available. Please select and copy the code manually.'));
+    }
+  </script>
 </body>
 </html>

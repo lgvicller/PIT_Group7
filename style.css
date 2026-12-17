@@ -1,1 +1,290 @@
+<<<<<<< HEAD
 ano jay h
+=======
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --black: #080808;
+    --black-soft: #111111;
+    --gold: #d6ad63;
+    --gold-light: #f1d59b;
+    --white: #ffffff;
+    --muted: #aaa39a;
+    --line: rgba(214, 173, 99, 0.2);
+    --card: rgba(255, 255, 255, 0.045);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(214,173,99,.09), transparent 30%),
+        radial-gradient(circle at 85% 65%, rgba(214,173,99,.07), transparent 30%),
+        var(--black);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.page {
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.nav {
+    max-width: 1180px;
+    margin: auto;
+    padding: 22px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+}
+
+.brand span {
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 700;
+}
+
+.nav-links a {
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    max-width: 1180px;
+    margin: 35px auto 0;
+    padding: 75px 45px;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(214,173,99,.18), transparent 30%),
+        linear-gradient(135deg, #17130d, #0d0d0d 65%);
+    box-shadow: 0 20px 70px rgba(0,0,0,.4);
+}
+
+.eyebrow {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    font-size: .75rem;
+    font-weight: 900;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.08;
+    margin: 18px 0;
+    letter-spacing: -.04em;
+}
+
+.lead {
+    max-width: 650px;
+    color: #c7c0b5;
+    font-size: 1.05rem;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 13px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-size: .78rem;
+    font-weight: 800;
+}
+
+.section {
+    max-width: 1180px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin: 5px 0;
+}
+
+.small {
+    color: var(--muted);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    padding: 27px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(214,173,99,.65);
+}
+
+.card h2,
+.card h3 {
+    color: var(--gold-light);
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.course-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: var(--gold);
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--gold-light);
+    font-weight: 800;
+    transition: .25s;
+}
+
+.button:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.button.primary {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.button.primary:hover {
+    background: var(--gold-light);
+}
+
+.members-section .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.avatar {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f1d59b, #a77b35);
+    color: #111;
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 12px;
+}
+
+.member-card .tag {
+    margin: 0 0 10px;
+}
+
+footer {
+    padding: 30px 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    text-align: center;
+    font-size: .85rem;
+}
+
+@media (max-width: 700px) {
+    .nav {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .nav-links {
+        gap: 18px;
+    }
+
+    .hero {
+        margin: 15px 15px 0;
+        padding: 45px 25px;
+    }
+
+    .grid,
+    .members-section .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        margin: 55px auto;
+    }
+}
+.member-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.member-card-link .member-card {
+    height: 100%;
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+.member-card-link:hover .member-card {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 120, 255, .18);
+}
+
+.member-card-link:focus-visible {
+    outline: 2px solid #65b9ee;
+    outline-offset: 5px;
+    border-radius: 14px;
+}
+>>>>>>> 3f78a6d3da03491aaf8adaf9f11924e7a9cfbb6b
