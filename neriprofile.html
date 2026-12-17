@@ -7,9 +7,84 @@
 </head>
 <body>
     <img src="images/neri.jpg" alt="Description of the image" width="250">
-    <h1> Jhon belle T. Neri
-    <h2>18</h>
-    <h3>January 16, 2008
-    <h3>P-5 Dampalan, Lopez Jaena</h3>
+ Name: Jhon Belle T. Neri
+
+Age: 18
+
+Birthday: January 16, 2008
+
+Address: P-5 Dampalan, Lopez Jaena
+
+Course: Bachelor of Science in Information Technology
+
+Section: BSIT 1B
+
+Hello! My name is Jhon Belle T. Neri. I am 18 years old. My birthday is January 16, 2008. I live in P-5 Dampalan, Lopez Jaena. I am a Bachelor of Science in Information Technology student.
+
+I enjoy learning new things, exploring my interests, and spending time with my family and friends. I always do my best to achieve my goals and become a better person.
+
+Jhon Belle T. Neri
+Assigned Situation Problem
+A restaurant records its sales for 10 days. Create a program that analyzes the sales and counts how many days reached P3,000 or above.
+
+C Source Code
+#include <stdio.h>
+
+int main() {
+
+    float sales[10];
+    float total = 0;
+    float average;
+    float highest, lowest;
+    int count = 0;
+
+    printf("RESTAURANT SALES RECORD\n");
+
+    for (int i = 0; i < 10; i++) {
+
+        printf("Enter sales for Day %d: P", i + 1);
+        scanf("%f", &sales[i]);
+
+    }
+
+    highest = sales[0];
+    lowest = sales[0];
+
+    for (int i = 0; i < 10; i++) {
+
+        total += sales[i];
+
+        if (sales[i] > highest) {
+            highest = sales[i];
+        }
+
+        if (sales[i] < lowest) {
+            lowest = sales[i];
+        }
+
+        if (sales[i] >= 3000) {
+            count++;
+        }
+
+    }
+
+    average = total / 10;
+
+    printf("\n===== RESTAURANT SALES RESULTS =====\n");
+
+    for (int i = 0; i < 10; i++) {
+
+        printf("Day %d: P%.2f\n", i + 1, sales[i]);
+
+    }
+
+    printf("\nTotal Sales: P%.2f\n", total);
+    printf("Average Sales: P%.2f\n", average);
+    printf("Highest Sales: P%.2f\n", highest);
+    printf("Lowest Sales: P%.2f\n", lowest);
+    printf("Days with P3,000 or above: %d\n", count);
+
+    return 0;
+
 </body>
 </html>
