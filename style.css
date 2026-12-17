@@ -260,3 +260,27 @@ footer {
         margin: 55px auto;
     }
 }
+.member-card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.member-card-link .member-card {
+    height: 100%;
+    transition: transform .3s ease,
+                box-shadow .3s ease,
+                border-color .3s ease;
+}
+
+.member-card-link:hover .member-card {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 120, 255, .18);
+}
+
+.member-card-link:focus-visible {
+    outline: 2px solid #65b9ee;
+    outline-offset: 5px;
+    border-radius: 14px;
+}
