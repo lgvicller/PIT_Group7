@@ -527,8 +527,8 @@
                 <div class="code-top">
                     <button onclick="copyCode()" type="button">Copy code</button>
                 </div>
-
-                <pre><code id="c-code">#include &lt;stdio.h&gt;
+                                      
+<pre><code id="c-code">#include &lt;stdio.h&gt;
 
 int main() {
     float rainfall[10];
@@ -540,7 +540,6 @@ int main() {
     printf("       10-DAY RAINFALL ANALYZER\n");
     printf("========================================\n");
 
-    // Input rainfall measurements for 10 days
     for (i = 0; i &lt; 10; i++) {
         printf("Enter rainfall for Day %d (mm): ", i + 1);
         scanf("%f", &amp;rainfall[i]);
@@ -560,11 +559,8 @@ int main() {
             }
         }
 
-        // Count days with rainfall of 10 mm or above
         if (rainfall[i] &gt;= 10) {
             count++;
-        } else {
-            count += 0;
         }
     }
 
@@ -575,6 +571,7 @@ int main() {
     printf("========================================\n");
 
     printf("\nDaily Rainfall Measurements:\n");
+
     for (i = 0; i &lt; 10; i++) {
         printf("Day %d: %.2f mm\n", i + 1, rainfall[i]);
     }
@@ -589,6 +586,7 @@ int main() {
 
     return 0;
 }</code></pre>
+
             </div>
         </section>
 
@@ -604,7 +602,7 @@ int main() {
 
             <div class="code-wrap">
                 <img
-                    src="output-screenshot.png"
+                    src="images/bugas.png"
                     alt="Screenshot of the C program output"
                     class="output-image"
                     onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
@@ -623,21 +621,23 @@ int main() {
         <a href="it112.html">Back to Group Members</a>
     </footer>
 
-    <script>
-        function copyCode() {
-            const code = document.getElementById("c-code").innerText;
+    
+<script>
+    function copyCode() {
+        const code = document.getElementById("c-code").textContent;
+        const button = document.querySelector(".code-top button");
 
-            navigator.clipboard.writeText(code).then(() => {
-                const button = document.querySelector(".code-top button");
-                button.textContent = "Copied!";
+        navigator.clipboard.writeText(code).then(() => {
+            button.textContent = "Copied!";
 
-                setTimeout(() => {
-                    button.textContent = "Copy code";
-                }, 1500);
-            }).catch(() => {
-                alert("Copy was not available. Please select and copy the code manually.");
-            });
-        }
-    </script>
+            setTimeout(() => {
+                button.textContent = "Copy code";
+            }, 1500);
+        }).catch(() => {
+            alert("Copy failed. Please select the code and copy it manually.");
+        });
+    }
+</script>
+
 </body>
 </html>
