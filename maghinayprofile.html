@@ -130,8 +130,6 @@
             font-size: 1.7rem;
         }
 
-        /* PROFILE LAYOUT */
-
         .profile {
             display: grid;
             grid-template-columns: 250px minmax(0, 1fr);
@@ -214,8 +212,6 @@
             text-align: center;
         }
 
-        /* PROBLEM */
-
         .problem {
             border: 1px solid rgba(239,35,60,.35);
             border-left: 4px solid var(--red);
@@ -234,8 +230,6 @@
             font-size: .92rem;
             margin-top: 18px;
         }
-
-        /* SOURCE CODE */
 
         .code-wrap {
             background: #090909;
@@ -278,8 +272,6 @@
             font: 13px/1.7 Consolas, "Courier New", monospace;
         }
 
-        /* PROGRAM OUTPUT IMAGE */
-
         .output-image {
             display: block;
             width: 100%;
@@ -291,8 +283,6 @@
             margin: 0;
             padding: 0;
         }
-
-        /* FOOTER */
 
         footer {
             text-align: center;
@@ -315,8 +305,6 @@
         footer a:hover {
             text-decoration: underline;
         }
-
-        /* RESPONSIVE DESIGN */
 
         @media (max-width: 760px) {
             main {
@@ -379,8 +367,6 @@
     </nav>
 
     <main>
-
-        <!-- STUDENT PROFILE -->
         <section id="profile">
             <div class="section-label">01 · About Me</div>
             <h2>Student Profile</h2>
@@ -403,27 +389,11 @@
                     <div class="details">
 
                         <div class="detail">
-                            <small>Age</small>
-                            <strong>18</strong>
-                        </div>
-
-                        <div class="detail">
-                            <small>Birthdate</small>
-                            <strong>September 7, 2008</strong>
-                        </div>
-
-                        <div class="detail">
-                            <small>Location</small>
-                            <strong>Purok-3, Talairon, Oroquieta City, Misamis Occidental</strong>
-                        </div>
-
-                        <!-- ADDED STUDENT ID -->
-                        <div class="detail">
                             <small>Student ID</small>
                             <strong>2026306695</strong>
                         </div>
 
-                        <div class="detail">
+                         <div class="detail">
                             <small>Section</small>
                             <strong>BSIT-1A</strong>
                         </div>
@@ -433,17 +403,26 @@
                             <strong>Bachelor of Science in Information Technology</strong>
                         </div>
 
-                        <div class="detail">
+                         <div class="detail">
                             <small>Subject</small>
                             <strong>IT 112 – Computer Programming 1</strong>
                         </div>
 
+                         <div class="detail">
+                            <small>Date of Birth</small>
+                            <strong>09/07/08</strong>
+                        </div>
+
+                        <div class="detail">
+                            <small>Age</small>
+                            <strong>18</strong>
+                        </div>
+                       
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ASSIGNED PROBLEM -->
         <section id="problem">
             <div class="section-label">02 · Programming Task</div>
             <h2>Assigned Situation Problem</h2>
@@ -465,7 +444,6 @@
             </p>
         </section>
 
-        <!-- C SOURCE CODE -->
         <section id="source-code">
             <div class="section-label">03 · Programming Solution</div>
             <h2>C Source Code</h2>
@@ -531,7 +509,6 @@ int main() {
             </div>
         </section>
 
-        <!-- PROGRAM OUTPUT -->
         <section id="output">
             <div class="section-label">04 · Execution Result</div>
             <h2>Program Output</h2>
